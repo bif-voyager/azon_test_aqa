@@ -9,8 +9,8 @@ class ProductsAPI(CustomRequester):
 
     PRODUCTS_ENDPOINT = "/api/v1/products"
 
-    def __init__(self, session):
-        super().__init__(session, base_url=PRODUCT_URL)
+    def __init__(self, session, base_url=PRODUCT_URL):
+        super().__init__(session, base_url)
 
     def get_products(self, params=None, expected_status=200):
         return self.send_request(
@@ -19,11 +19,12 @@ class ProductsAPI(CustomRequester):
             expected_status=expected_status
         )
 
-    def get_product(self, product_id, expected_status=200):
+    def get_product(self, product_id, expected_status=200, **kwargs):
         return self.send_request(
             "GET",
             f"{self.PRODUCTS_ENDPOINT}/{product_id}",
-            expected_status=expected_status
+            expected_status=expected_status,
+            **kwargs,
         )
 
     def create_product(self, payload, expected_status=201):
@@ -32,13 +33,6 @@ class ProductsAPI(CustomRequester):
              self.PRODUCTS_ENDPOINT,
              json=payload,
              expected_status=expected_status)
-
-    def update_product(self, product_id, payload, expected_status=200):
-        return self.send_request(
-            "PATCH",
-            f"{self.PRODUCTS_ENDPOINT}/{product_id}",
-            json=payload,
-            expected_status=expected_status)
 
     def update_price(self, product_id, payload, expected_status=200):
         return self.send_request(
