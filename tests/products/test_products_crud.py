@@ -2,6 +2,7 @@ from data.products import ProductData
 import pytest
 
 from utils.marks import requires_admin
+from models.products import ProductsPage
 
 
 @requires_admin
@@ -24,3 +25,15 @@ class TestProductsCrud:
         finally:
             for product in created:
                 admin_manager.products_api.delete_product(product["id"])
+
+    @pytest.mark.xfail(
+        strict=True,
+        raises=AssertionError,
+        reason="AZON-142: фильтр in_stock=false не отбирает товары без остатка",
+    )
+    def test_filter_out_of_stock(self, api_manager):
+        response = api_manager.products_api.get_products(params={"in_stock": False, "size": 100})
+
+        items = ProductsPage.model_validate(response.json()).items
+        assert all(product.sotck == 0 for product in items)
+        

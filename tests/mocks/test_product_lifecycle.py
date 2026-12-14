@@ -5,7 +5,7 @@ import uuid
 from data.users import UserData
 from mocks.stubs import JSON_HEADERS, ME_ENDPOINT, ProductStubs, AuthStubs, user_body, LOGIN_ENDPOINT
 
-pytestmark = [pytest.mark.mock, pytest.mark.product]
+pytestmark = [pytest.mark.mock, pytest.mark.products]
 
 def test_lifecycle(mock_products_api, wiremock):
     product_id = str(uuid.uuid4())

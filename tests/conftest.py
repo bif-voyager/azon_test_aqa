@@ -7,7 +7,6 @@ from data.products import ProductData
 from config.credentials import ADMIN_INVITE_CODE, MANAGER_INVITE_CODE
 from models.products import ProductResponse
 from models.users import RegisteredUser, UserResponse
-from db.db_manager import DBManager
 from api.auth_api import AuthAPI
 from api.products_api import ProductsAPI
 from api.user_api import UserAPI
@@ -27,6 +26,8 @@ def db():
     Подключение стоит десятки миллисекунд, а тестов с базой много:
     scope="session" открывает его один раз и закрывает в самом конце.
     """
+    from db.db_manager import DBManager
+
     manager = DBManager()
     yield manager
     manager.close()

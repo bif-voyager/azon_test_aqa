@@ -1,7 +1,6 @@
 import os
 
 from dotenv import load_dotenv
-from psycopg.conninfo import make_conninfo
 
 # доступ к базе - такой же секрет, как инвайт-коды: только .env, никогда в репозиторий
 load_dotenv()
@@ -22,6 +21,8 @@ def conninfo(dbname):
 
     make_conninfo сам экранирует значения: пароль со спецсимволами не сломает строку.
     """
+    from psycopg.conninfo import make_conninfo
+
     return make_conninfo(
         host=DB_HOST,
         port=DB_PORT,

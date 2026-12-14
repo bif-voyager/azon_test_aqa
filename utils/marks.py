@@ -19,3 +19,4 @@ requires_db = pytest.mark.skipif(
     not DB_PASSWORD,
     reason="в .env нет DB_PASSWORD - тесты с базой пропускаем",
 )
+
