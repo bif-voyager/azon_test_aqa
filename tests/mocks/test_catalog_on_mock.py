@@ -2,9 +2,7 @@ from decimal import Decimal
 
 import pytest
 
-from conftest import mock_products_api
-from mocks.stubs import JSON_HEADERS, PRODUCTS_ENDPOINT, product_body, ProductStubs
-from models.products import ProductResponse
+from mocks.stubs import product_body, ProductStubs
 from models.products import ProductsPage
 
 pytestmark = [pytest.mark.mock, pytest.mark.products]

@@ -1,4 +1,5 @@
 # mocks/stubs.py
+
 PRODUCTS_ENDPOINT = "/api/v1/products"
 REGISTER_ENDPOINT = "/api/v1/auth/register"
 LOGIN_ENDPOINT = "/api/v1/auth/login"
@@ -28,6 +29,19 @@ def product_body(product_id, **overrides):
     }
     return {**body, **overrides}
 
+def review_body(rating=5, **overrides):
+    body = {
+        "id": "11111111-1111-1111-1111-111111111111",
+        "product_id": "11111111-1111-1111-1111-111111111111",
+        "user_id": "11111111-1111-1111-1111-111111111111",
+        "user_name": "Mok User",
+        "rating": rating,
+        "text": "Some text",
+        "is_seed": False,
+        "created_at": "2026-08-06T12:00:00Z",
+        "updated_at": "2026-08-06T12:00:00Z",
+    }
+    return {**body, **overrides}
 
 def user_body(**overrides):
     """Профиль пользователя в том виде, в каком его отдаёт Auth API."""

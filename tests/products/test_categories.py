@@ -1,9 +1,6 @@
-import uuid
 
 import pytest
-from pydantic import model_validator
 
-from data.products import ProductData
 from models.categories import CategoryResponse
 
 pytestmark = [pytest.mark.products, pytest.mark.contract]

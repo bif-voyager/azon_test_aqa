@@ -1,11 +1,7 @@
-import uuid
-from typing import cast
 
 import pytest
-from pydantic import ValidationError
 
-from data.products import ProductData
-from models.orders import OrderItemResponse, OrderResponse, OrdersPage
+from models.orders import OrdersPage
 
 pytestmark = pytest.mark.contract
 

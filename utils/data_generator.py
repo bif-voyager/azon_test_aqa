@@ -44,3 +44,8 @@ class DataGenerator:
     @staticmethod
     def generate_uuid():
         return uuid.uuid4().hex
+
+    @staticmethod
+    def generate_review_text():
+        # короткая осмысленная фраза: у стенда ограничение 1-2000 символов
+        return fake.sentence(nb_words=8)
