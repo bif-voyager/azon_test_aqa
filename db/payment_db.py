@@ -18,3 +18,15 @@ class PaymentDB(DBClient):
             "SELECT count(*) AS total FROM orders WHERE user_id = %s", (user_id,)
         )
         return row["total"]
+
+    def get_payments(self, order_id):
+        return self.fetch_all(
+            "SELECT * FROM payments WHERE order_id = %s",
+            (order_id,),
+        )
+
+    def get_transactions(self, payment_id):
+        return self.fetch_all(
+            "SELECT * FROM transactions WHERE payment_id = %s",
+            (payment_id, ),
+        )

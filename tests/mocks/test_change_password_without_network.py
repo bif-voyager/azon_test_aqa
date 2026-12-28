@@ -2,10 +2,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from api.auth_api import AuthAPI
 from config.hosts import AUTH_URL
 from data.users import UserData
-from utils.data_generator import DataGenerator
 from api.user_api import UserAPI
 
 pytestmark = [pytest.mark.mock, pytest.mark.users]

@@ -1,9 +1,7 @@
 import pytest
-import json
 import uuid
 
-from data.users import UserData
-from mocks.stubs import JSON_HEADERS, ME_ENDPOINT, ProductStubs, AuthStubs, user_body, LOGIN_ENDPOINT
+from mocks.stubs import ProductStubs
 
 pytestmark = [pytest.mark.mock, pytest.mark.products]
 

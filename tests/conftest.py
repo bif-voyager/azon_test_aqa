@@ -12,6 +12,9 @@ from api.products_api import ProductsAPI
 from api.user_api import UserAPI
 from config.hosts import MOCK_URL
 from mocks.wiremock_admin import WireMockAdmin
+from data.reviews import ReviewData
+from models.reviews import ReviewResponse
+from models.orders import OrderResponse
 
 @pytest.fixture
 def api_manager():
@@ -178,3 +181,22 @@ def mock_auth(wiremock):
     session = requests.Session()
     yield AuthAPI(session, base_url=MOCK_URL), UserAPI(session, base_url=MOCK_URL)
     session.close()
+
+@pytest.fixture
+def created_review(api_manager, authenticated_user, created_product) -> ReviewResponse:
+    response = api_manager.reviews_api.create_review(created_product.id, ReviewData.creation_review_data())
+    return ReviewResponse.model_validate(response.json())
+
+@pytest.fixture
+def other_user():
+    manager, session = _manager_with_role(None)
+    yield manager
+    session.close()
+
+@pytest.fixture
+def order_awaiting_payment(created_order):
+    order = OrderResponse.model_validate(created_order)
+
+    assert order.status == "AWAITING_PAYMENT"
+
+    return order

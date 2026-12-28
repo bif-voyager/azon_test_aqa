@@ -1,7 +1,6 @@
 import pytest
 
 from data.products import ProductData
-from tests.conftest import api_manager, admin_manager
 from utils.marks import requires_admin, requires_db
 
 pytestmark = [pytest.mark.db, pytest.mark.products, requires_db, requires_admin]

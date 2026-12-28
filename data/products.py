@@ -1,4 +1,4 @@
-from uuid import UUID, uuid1
+from uuid import UUID
 from decimal import Decimal
 
 from models.products import ProductRequest, CartItemAddRequest, ProductPriceUpdateRequest

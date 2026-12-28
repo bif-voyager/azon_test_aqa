@@ -1,7 +1,6 @@
 import uuid
 
 import pytest
-import requests
 from mocks.stubs import ProductStubs
 
 pytestmark = [pytest.mark.mock, pytest.mark.negative]
