@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v1/products/0169e2e8-f8bf-5a3a-9a38-26ec84db79ee"
+  },
+  "response": {
+    "status": 200,
+    "headers": {"Content-Type": "application/json"},
+    "bodyFileName": "product-el-004.json"
+  }
+}

@@ -1,4 +1,8 @@
 # tests/payment/test_orders.py
+import pytest
+
+pytestmark = pytest.mark.regression
+
 class TestOrders:
 
     def test_new_user_has_no_orders(self, api_manager, authenticated_user):

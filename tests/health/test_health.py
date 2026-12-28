@@ -1,5 +1,10 @@
 import pytest
 
+pytestmark = [
+                pytest.mark.auth,
+                pytest.mark.regression
+]
+
 class TestHealth:
 
     @pytest.mark.parametrize("client_name", ["auth_api", "products_api", "payment_api"])
